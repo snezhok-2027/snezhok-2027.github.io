@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>З Новим роком 2027</title>
 <meta name="claude:search" content="Інтерактивна новорічна листівка на 2027 рік українською. Темно-червона сторінка з величезним заголовком і скляною сніговою кулею: натискаєш, і здіймається сніг. Гість вводить імʼя, читає побажання, відкриває подарунок із передбаченням, обирає один із пʼяти фільмів, пише листа в конверті й надсилає його посиланням. New Year greeting card, snow globe.">
+<meta name="theme-color" content="#24040c">
 <style>
 /* Глибокий червоний, кремові літери, скляна куля. Одна палітра для обох тем */
 :root{color-scheme:dark;--bg:#1c0308;--cream:#fff0d6;--ink:#3a0710;--red:#c8102a;--gold:#ffc874}
@@ -65,6 +66,7 @@ h1 .two{display:none}
 #env .seal{inset:auto;left:50%;top:60%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0394f,#a30c22);box-shadow:inset 0 0 0 4px #8b081b66;transition:opacity .2s;display:grid;place-items:center}
 #env.open .flap{transform:rotateX(180deg)}#env.open .seal{opacity:0}#env.open .sheet{transform:translateY(-46%)}
 #env .stamp{inset:auto 5% 7% auto;width:23%;aspect-ratio:1;transform:rotate(9deg)}.stamp svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px #0004)}
+#luck{font-size:22px;line-height:1.4;min-height:4.2em}
 #hint{margin:0;font-weight:600}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 @media(max-width:820px){main{height:auto;min-height:0;--g:min(94vw,430px);padding-bottom:36px;background:radial-gradient(ellipse 130% 46% at 50% 34%,#d3071c 0,#94051a 40%,#4a0412 74%,#1c0308 100%)}
@@ -130,7 +132,7 @@ h1{position:static;height:min(56vw,270px);margin:14px 5vw 0}h1 .one{display:none
 <svg id="shine" viewBox="0 0 600 690" aria-hidden="true"><defs><radialGradient id="rim"><stop offset=".8" stop-color="#ff8f84" stop-opacity="0"/><stop offset=".95" stop-color="#ff9e92" stop-opacity=".42"/><stop offset="1" stop-color="#ffe3d3" stop-opacity=".85"/></radialGradient><linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs>
 <circle cx="300" cy="300" r="270" fill="url(#rim)"/><path d="M66 262Q82 128 210 72Q236 64 232 80Q130 140 108 270Q98 312 80 304Q64 298 66 262Z" fill="url(#hl)"/><path d="M430 92Q506 142 530 232Q500 164 430 92Z" fill="#fff" opacity=".38"/><path d="M180 528Q300 582 424 526Q300 560 180 528Z" fill="#fff" opacity=".45"/><circle cx="250" cy="66" r="7" fill="#fff" opacity=".6"/></svg>
 </div>
-<div class="side" id="left"><p id="hi">З Новим 2027 роком!</p><p id="wish">Нехай рік буде мирним, теплим і щедрим на добрі новини, а поруч завжди будуть ті, кого ти любиш!</p><div id="count" aria-label="Залишилося до Нового року"></div></div>
+<div class="side" id="left"><p id="hi">З Новим 2027 роком!</p><button id="rename">Змінити імʼя</button><p id="wish">Нехай рік буде мирним, теплим і щедрим на добрі новини, а поруч завжди будуть ті, кого ти любиш!</p><div id="count" aria-label="Залишилося до Нового року"></div></div>
 <div class="side" id="right"><button id="env" aria-label="Відкрити конверт"><i class="back"></i><i class="sheet"></i><i class="front"></i><i class="fold"></i><i class="flap"></i><i class="stamp"></i><i class="seal"><svg width="24" height="24" viewBox="-15 -15 30 30" stroke="#ffd9cc" stroke-width="3" stroke-linecap="round"><path d="M0-12V12M-10.4-6L10.4 6M-10.4 6L10.4-6"/></svg></i></button><p id="hint">Відкрий конверт і напиши комусь побажання</p></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 </main>
@@ -156,7 +158,7 @@ h1{position:static;height:min(56vw,270px);margin:14px 5vw 0}h1 .one{display:none
 @media(max-width:820px){#films{padding-inline:20px}#cards{margin-inline:-20px}#more{width:112px;height:112px;font-size:14px}}
 </style>
 <section id="films"><div id="top"><h2>Топ-5 фільмів на новорічний вечір</h2><div id="btns"><button id="pick">Обери за мене</button><button id="more"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 18 17M20 4v7h-7"/></svg>Інші фільми</button></div></div>
-<ul id="cards" aria-live="polite"></ul></section>
+<ul id="cards" aria-live="polite"></ul><div id="dots" aria-hidden="true"></div></section>
 <style>
 #all{padding:clamp(44px,7vw,100px) 5vw;border-top:1px solid #7a1a28}
 h2{font:400 clamp(30px,4.4vw,60px)/1.05 Orn,Georgia,serif;margin:0 0 14px;overflow-wrap:anywhere}
@@ -205,22 +207,60 @@ small{display:block;font-size:14px;margin-top:14px;color:#7b4148}
 
 <dialog id="dName"><form id="fName"><h2>Привіт! Як тебе звати?</h2><label>Імʼя<input id="name" maxlength="24" autocomplete="given-name" required></label><button>Увійти у свято</button></form></dialog>
 
-<dialog id="dWrite"><form id="fWrite"><h2>Напиши побажання</h2>
+<dialog id="dWrite"><button type="button" class="x" data-x aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><form id="fWrite"><h2>Напиши побажання</h2>
 <div><div class="two"><label>Кому<input id="to" maxlength="24" required></label><label>Від кого<input id="from" maxlength="24" required></label></div>
 <label>Побажання<textarea id="msg" rows="4" maxlength="240" required></textarea></label>
 <fieldset><legend>Колір конверта</legend><div id="colors"></div></fieldset><fieldset><legend>Наклейка</legend><div id="stickers"></div></fieldset></div>
 <div id="deco"><div id="mini" aria-hidden="true"><i class="front"></i><i class="fold"></i><i class="flap"></i><i class="stamp"></i><i class="seal"></i></div><img id="shot" alt="Твоє фото" hidden><input type="file" id="photo" accept="image/*"><label class="b alt" id="plabel" for="photo"><span id="phototext">Додати фото</span></label><button type="button" id="nophoto" hidden>Прибрати фото</button><p class="err" id="perr" role="alert" hidden>Не вдалося відкрити це фото. Спробуй JPG або PNG.</p></div>
 <div class="row"><button>Запечатати конверт</button><button type="button" class="alt" id="idea">Підкажи текст</button><button type="button" class="alt" data-x>Закрити</button></div></form></dialog>
 
-<dialog id="dSend"><h2>Конверт запечатано</h2><p>Надішли це посилання. Людина відкриє його й побачить конверт із твоїм побажанням.</p>
+<dialog id="dSend"><button type="button" class="x" data-x aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2>Конверт запечатано</h2><p>Надішли це посилання. Людина відкриє його й побачить конверт із твоїм побажанням.</p>
 <div id="tiny" hidden><img id="tinyimg" alt="Фото в посиланні"><p>Так фото виглядатиме за посиланням: воно зменшене, щоб уміститися. У листівці-картинці якість краща.</p></div>
 <label>Посилання<input id="link" readonly></label>
-<div class="row"><button id="cp">Скопіювати</button><a class="b alt" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b alt" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="b alt" id="gm" target="_blank" rel="noopener">Gmail</a><button class="alt" id="save">Зберегти листівку</button><button class="alt" data-x>Закрити</button></div>
+<div class="row"><button id="share" hidden>Надіслати</button><button id="cp">Скопіювати</button><a class="b alt" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b alt" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="b alt" id="gm" target="_blank" rel="noopener">Gmail</a><button class="alt" id="save">Зберегти листівку</button><button class="alt" data-x>Закрити</button></div>
 <small id="note">Текст і фото зберігаються в самому посиланні, на сервер нічого не завантажується. Побачити їх зможе кожен, хто має посилання.</small></dialog>
 
-<dialog id="dRead"><div id="letter"><span id="rstk"></span><h2 id="who"></h2><img id="rpic" alt="Фото з листа" hidden></div><p id="text"></p><div class="row"><button id="reply">Написати відповідь</button><button class="alt" data-x>Закрити</button></div></dialog>
-<dialog id="dGift"><h2>Твоє передбачення на 2027</h2><p id="luck"></p><button data-x>Здорово!</button></dialog>
+<dialog id="dRead"><button type="button" class="x" data-x aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><div id="letter"><span id="rstk"></span><h2 id="who"></h2><img id="rpic" alt="Фото з листа" hidden></div><p id="text"></p><div class="row"><button id="reply">Написати відповідь</button><button class="alt" data-x>Закрити</button></div></dialog>
+<dialog id="dGift"><button type="button" class="x" data-x aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2>Твоє передбачення на 2027</h2><p id="luck" aria-live="polite"></p><div class="row"><button id="again">Ще одне</button><button class="alt" data-x>Закрити</button></div></dialog>
 
+<style>
+#bar,.x,#dots{display:none}
+#rename{all:unset;cursor:pointer;font-size:14px;color:#f3bfae;text-decoration:underline;text-underline-offset:3px;padding:11px 0}#rename:hover{color:var(--gold)}#rename:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:820px){
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+nav{display:none!important}
+#bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:20;inset:auto 0 0;background:#24040c;border-top:1px solid #7a1a28;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#bar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 13px/1 Ons,system-ui,sans-serif;color:#f3cdbd;border-radius:14px;touch-action:manipulation}
+#bar button:active{background:#5a0615}#bar button.now{color:var(--gold)}#bar button:focus-visible{outline:2px solid var(--gold)}
+main{--g:min(86vw,48svh,430px);padding-bottom:26px}
+h1{height:min(46vw,25svh);margin:16px 5vw 0}
+#globe{margin-top:-11vw}
+.side{margin-top:18px}#hi{font-size:29px;margin-bottom:2px}#wish{font-size:17px}
+#env{width:min(250px,66vw);margin-top:6px}#hint{font-size:17px}
+#films{display:flex;flex-direction:column;padding:38px 20px}#top{display:contents}#top h2{flex:none;order:1}#cards{order:2;margin-top:14px;scrollbar-width:none}#cards::-webkit-scrollbar{display:none}
+#dots{order:3;display:flex;justify-content:center;gap:9px;margin:2px 0 18px}#dots i{width:9px;height:9px;border-radius:50%;background:#fff0d640;transition:.25s}#dots i.now{background:var(--gold);width:24px;border-radius:5px}
+#btns{order:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#btns button{width:100%;height:56px;min-height:56px;border-radius:28px;font-size:16px;padding:0 10px;touch-action:manipulation}#more{flex-direction:row;transform:none!important}#more svg{width:21px}
+#cards li:hover{transform:none}#cards li.hit{transform:translateY(-10px)}
+#all{padding:40px 20px}#all ul{gap:22px}
+dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#dWrite{width:100%}
+@keyframes in{from{transform:translateY(100%)}}
+.x{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;position:sticky;top:0;z-index:3;width:44px;height:44px;margin:-6px -6px -38px auto;border-radius:50%;background:#f3dcc4;color:var(--ink)}.x:focus-visible{outline:2px solid var(--red)}
+dialog .row [data-x]{display:none}#dGift .row [data-x]{display:inline-flex}
+dialog h2{font-size:30px;padding-right:52px}#rstk{margin-right:50px}#share:not([hidden])~#cp{background:#f3dcc4;color:var(--ink)}#cards li{height:clamp(390px,55svh,500px)!important}
+#dWrite form{display:flex;flex-direction:column}#dWrite form>div:first-of-type{order:1}#deco{order:2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;margin:4px 0 14px}#mini{width:100%}#shot{max-height:150px}#plabel,#nophoto,#perr{grid-column:1/-1}
+#dWrite .row{order:3;position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 -20px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:#fff6e6;border-top:1px solid #e9cbad;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);z-index:2}
+#dWrite .row button{padding:0 8px;min-height:54px}
+input,textarea{font-size:17px;min-height:52px}
+#colors{justify-content:space-between}#colors button{width:46px;height:46px}
+#stickers{flex-wrap:nowrap;overflow-x:auto;margin:-7px -20px 0;padding:7px 20px 9px;scrollbar-width:none}#stickers::-webkit-scrollbar{display:none}#stickers button{flex:none;width:58px;height:58px}#stickers svg{width:44px;height:44px}
+#dSend .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#dSend .row>*{min-height:54px;padding:0 8px;text-align:center}#share,#dSend .row #save{grid-column:1/-1}
+#dRead .row button,#dName button:not(.x),#dGift .row button{flex:1;min-height:54px}
+}
+@media(max-width:360px){#colors button{width:42px;height:42px}#bar button{font-size:12px}}
+@media(max-height:520px) and (min-width:821px){main{height:auto;min-height:720px;--g:390px}h1{height:200px;top:62px}.side{bottom:24px}}
+</style>
+<div id="bar" role="navigation" aria-label="Меню"><button data-go="m" class="now"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7.500"/><path d="M6 21h12l-2-4H8zM12 6l3 5H9z"/></svg>Куля</button><button data-go="films"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9h18v11H3zM3 9l1-5 16-1 1 6M9 4l2 5M15 3.500L17 9"/></svg>Фільми</button><button data-do="write"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Лист</button><button data-do="gift"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8Q6 8 6 5T12 8Q18 8 18 5T12 8z"/></svg>Подарунок</button><button data-go="all"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.700 6 6.300.700-4.700 4.300 1.300 6.500L12 17.200 6.400 20.500l1.300-6.500L3 9.700 9.300 9z"/></svg>Бажання</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -254,9 +294,11 @@ const tick=()=>{const s=Math.floor((Y-Date.now())/1000);
  $('count').innerHTML=v.map(([n,w])=>`<div><b>${n}</b>${word(n,w)}</div>`).join('')};
 tick();setInterval(tick,1000);
 
-// сніг і салют
+// сніг і салют: малюємо, лише коли сцену видно
+const wait=new Set(),small=innerWidth<821;let seen=true;const next=f=>seen?requestAnimationFrame(f):wait.add(f);
+const eye=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){for(const f of wait)requestAnimationFrame(f);wait.clear()}});eye.observe($('m'));
 const c=$('fx'),x=c.getContext('2d');let W,H,fl=[],sp=[];
-const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+const size=()=>{const r=Math.min(devicePixelRatio||1,small?1.6:2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
  fl=Array.from({length:Math.min(60,Math.round(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.8,v:.3+Math.random()*.7,a:Math.random()*6}))};
 const boom=(X=W*(.1+Math.random()*.8),Z=H*(.1+Math.random()*.25))=>{if(calm)return;const k=pick(col);
  for(let i=0;i<54;i++){const a=i/54*6.283,v=1.5+Math.random()*3;sp.push({x:X,y:Z,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:1,k})}};
@@ -265,22 +307,22 @@ const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='#ffdccb';x.globalAlpha=.5;
  for(const f of fl){f.y+=f.v;f.a+=.015;f.x+=Math.sin(f.a)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
  sp=sp.filter(p=>p.l>0);
  for(const p of sp){p.x+=p.dx;p.y+=p.dy;p.dy+=.03;p.dx*=.985;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.k;x.beginPath();x.arc(p.x,p.y,2.8,0,7);x.fill()}
- x.globalAlpha=1;if(!calm)requestAnimationFrame(draw)};
+ x.globalAlpha=1;if(!calm)next(draw)};
 size();const ro=new ResizeObserver(()=>{size();if(calm)draw()});ro.observe(c);draw();
 
 // сніг у кулі: натисни, і він здійметься
 const gc=$('in'),q=gc.getContext('2d');let wind=0;
-const sn=Array.from({length:190},()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*255;return{x:300+Math.cos(a)*r,y:300+Math.sin(a)*r,dx:0,dy:0,r:.9+Math.random()*2.5,p:Math.random()*6}});
-const inside=()=>{const k=gc.clientWidth*Math.min(devicePixelRatio||1,2);if(gc.width!==Math.round(k)){gc.width=Math.round(k);gc.height=Math.round(k*1.15)}
+const sn=Array.from({length:small?120:190},()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*255;return{x:300+Math.cos(a)*r,y:300+Math.sin(a)*r,dx:0,dy:0,r:.9+Math.random()*2.5,p:Math.random()*6}});
+const inside=()=>{const k=gc.clientWidth*Math.min(devicePixelRatio||1,small?1.6:2);if(gc.width!==Math.round(k)){gc.width=Math.round(k);gc.height=Math.round(k*1.15)}
  q.setTransform(gc.width/600,0,0,gc.width/600,0,0);q.clearRect(0,0,600,690);q.fillStyle='#fff4e6';wind*=.985;
  for(const f of sn){f.p+=.02;const X=f.x-300,Z=f.y-300;
   f.dx+=(-Z*.0011*wind)+Math.sin(f.p)*.012;f.dy+=(X*.0011*wind)+.012+(Math.random()-.5)*.12*wind;f.dx*=.97;f.dy*=.97;f.x+=f.dx;f.y+=f.dy;
   const d=Math.hypot(f.x-300,f.y-300);
   if(d>258){if(wind>.15){f.x=300+(f.x-300)*256/d;f.y=300+(f.y-300)*256/d;f.dx*=-.4;f.dy*=-.4}else if(f.y>300){f.x=300+(Math.random()-.5)*380;f.y=300-Math.sqrt(256*256-(f.x-300)**2);f.dx=f.dy=0}else{f.x=300+(f.x-300)*250/d;f.y+=1}}
   q.globalAlpha=.35+f.r/5;q.beginPath();q.arc(f.x,f.y,f.r,0,7);q.fill()}
- if(!calm)requestAnimationFrame(inside)};
+ if(!calm)next(inside)};
 inside();
-const shake=()=>{wind=1;for(const f of sn){f.dx+=(Math.random()-.5)*9;f.dy-=Math.random()*8}const g=$('globe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')};
+const shake=()=>{navigator.vibrate?.(25);wind=1;for(const f of sn){f.dx+=(Math.random()-.5)*9;f.dy-=Math.random()*8}const g=$('globe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')};
 
 // фільми: кожна обкладинка намальована кодом
 {
@@ -421,7 +463,7 @@ const save=n=>{me=n;try{localStorage.setItem('ny-name',n)}catch{}greet()};
 const load=()=>{const h=location.hash.slice(1);mail=h.startsWith('w-')?dec(h):null;dress($('env'),mail||look);
  if(mail){me=mail.to;greet();$('hint').textContent=`Тобі лист від: ${mail.from}. Натисни на конверт!`}
  else{try{me=localStorage.getItem('ny-name')||''}catch{}greet();if(!me)$('dName').showModal()}};
-addEventListener('hashchange',load);
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#w-'))load()});
 
 $('fName').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;save(n);$('dName').close();party(4);shake()};
 const write=(to='')=>{if(to)$('to').value=to;if(!$('from').value)$('from').value=me;paint();$('dWrite').showModal()};
@@ -444,9 +486,29 @@ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('link').valu
 // ялинка і подарунок
 const act=(el,f)=>{el.onclick=e=>{e.stopPropagation();f()};el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f()}}};
 act($('lamp'),()=>{if($('m').classList.toggle('on'))party(5)});
-const gift=()=>{$('m').classList.add('gift');$('luck').textContent=pick(['На тебе чекає новий друг, з яким буде весело.','Ідея, яку ти відкладаєш, вистрелить саме цього року.','Навесні трапиться несподівана подорож.','Ти навчишся того, що зараз здається надто складним.','Один випадковий жарт стане вашим головним жартом року.','Удача прийде у звичайний вівторок. Будь напоготові!']);setTimeout(()=>$('dGift').showModal(),calm?0:600)};
+const LUCK=["На тебе чекає новий друг, з яким буде весело.", "Ідея, яку ти відкладаєш, вистрелить саме цього року.", "Навесні трапиться несподівана подорож.", "Ти навчишся того, що зараз здається надто складним.", "Один випадковий жарт стане вашим головним жартом року.", "Удача прийде у звичайний вівторок. Будь напоготові!", "Хтось скаже тобі саме ті слова, які давно хотілося почути.", "Улітку буде день, який захочеться прожити ще раз.", "Стара мрія нагадає про себе, і цього разу все складеться.", "Ти знайдеш річ, яку вже давно вважаєш загубленою.", "Нове хобі захопить тебе сильніше, ніж ти очікуєш.", "Хтось захоче навчитися чогось саме в тебе.", "Твоя сміливість здивує всіх, і тебе найбільше.", "Одна пісня стане саундтреком усього твого року.", "У грі, де ти завжди програєш, нарешті буде перемога.", "Восени на тебе чекає дуже приємний сюрприз.", "Ти познайомишся з людиною, яка любить те саме, що й ти.", "Помилка, через яку ти засмутишся, виведе на кращий шлях.", "Цього року в тебе буде багато приводів сміятися до сліз.", "Твій проєкт побачить більше людей, ніж ти думаєш.", "Хтось далекий напише тобі саме тоді, коли це буде потрібно.", "Ти скуштуєш страву, яка миттєво стане улюбленою.", "Один фільм надихне тебе на велику справу.", "Дощовий день виявиться найкращим днем місяця.", "Тебе похвалить людина, чия думка для тебе важлива.", "Цього року ти навчишся казати «ні» без докорів сумління.", "Чотирилапий або пухнастий друг подарує тобі гарний настрій.", "Звичайна прогулянка закінчиться справжньою пригодою.", "Ти зробиш фото, яке захочеться поставити в рамку.", "Одне маленьке «дякую» повернеться до тебе великим добром.", "Навчання раптом стане цікавим завдяки одній людині.", "Ти знайдеш просте рішення задачі, над якою всі мучаться.", "Твоя кімната зміниться, і тобі це дуже сподобається.", "Скоро буде вечір, коли зовсім не захочеться дивитися в телефон.", "Книжка, яку ти відкриєш випадково, не відпустить до ранку.", "Ти помиришся з тим, за ким трохи сумуєш.", "Новий смак морозива стане відкриттям літа.", "Тебе запросять туди, куди давно хотілося потрапити.", "Рекорд, який здавався недосяжним, буде побито.", "У лютому трапиться щось тепле, попри мороз.", "Твоя порада дуже допоможе близькій людині.", "Ти почнеш прокидатися з гарним настроєм. Ну, майже щодня.", "Найкраща ідея року прийде до тебе в душі або в автобусі.", "Цього року ти почуєш багато щирих компліментів.", "На тебе чекає свято без жодного приводу.", "Те, чого ти боїшся, виявиться зовсім не страшним.", "Твоя команда переможе завдяки твоїй ідеї.", "Ти побачиш захід сонця, про який розповідатимеш друзям.", "Подарунок, зроблений власноруч, зворушить когось до сліз.", "Цього року ти нарешті доведеш до кінця одну важливу справу.", "Випадкова зустріч змінить твої плани на краще.", "Ти відкриєш у собі талант, про який навіть не здогадуєшся.", "Літній дощ, друзі й сміх: запамʼятай, це буде про липень.", "Один щирий лист зробить чийсь день особливим.", "Ти зекономиш на щось круте, і воно того вартуватиме.", "Вдома стане ще затишніше, і не в останню чергу завдяки тобі.", "Новий рік принесе менше поспіху й більше радості.", "Твоє терпіння окупиться раніше, ніж здається.", "Хтось потайки пишається тобою. Скоро ти дізнаєшся хто.", "Наступного грудня ти згадаєш це передбачення й усміхнешся."];let omens=[];
+const omen=()=>{if(!omens.length){const last=$('luck').textContent;omens=LUCK.filter(t=>t!==last).sort(()=>Math.random()-.5)}return omens.pop()};
+$('again').onclick=()=>{$('luck').textContent=omen();$('luck').animate?.([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],350)};
+const gift=()=>{$('m').classList.add('gift');$('luck').textContent=omen();setTimeout(()=>$('dGift').showModal(),calm?0:600)};
 act($('gift'),gift);act($('globe'),shake);$('nGift').onclick=gift;$('nWrite').onclick=()=>write();
 $('m').onclick=e=>{if(e.target===$('m')||e.target.closest('h1'))boom(e.offsetX,e.offsetY)};
+
+// меню, телефон
+const jump=id=>$(id).scrollIntoView({behavior:calm?'auto':'smooth'});
+for(const a of document.querySelectorAll('nav a'))a.onclick=e=>{e.preventDefault();jump(a.getAttribute('href').slice(1))};
+const tabs=[...document.querySelectorAll('[data-go]')];for(const b of tabs)b.onclick=()=>jump(b.dataset.go);
+document.querySelector('[data-do=write]').onclick=()=>write();document.querySelector('[data-do=gift]').onclick=gift;
+const spot=()=>{let n='m';for(const i of['films','all'])if($(i).getBoundingClientRect().top<innerHeight*.45)n=i;for(const b of tabs)b.classList.toggle('now',b.dataset.go===n)};
+addEventListener('scroll',spot,{passive:true});
+$('dots').innerHTML='<i class="now"></i><i></i><i></i><i></i><i></i>';
+$('cards').addEventListener('scroll',()=>{const u=$('cards'),n=Math.round(u.scrollLeft/Math.max(1,u.scrollWidth-u.clientWidth)*4);[...$('dots').children].forEach((d,i)=>d.classList.toggle('now',i===n))},{passive:true});
+for(const d of document.querySelectorAll('dialog'))if(d.id!=='dName')d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+$('rename').onclick=()=>{$('name').value=me;$('dName').showModal()};
+$('share').hidden=!(navigator.share&&self===top&&matchMedia('(pointer:coarse)').matches);
+$('share').onclick=async()=>{try{await navigator.share({title:'З Новим роком!',text:'Тобі новорічний лист! Відкрий конверт:',url:$('link').value})}catch{}};
+// потруси телефон, і в кулі здійметься сніг
+let jolt=0,ask=false;const feel=e=>{const a=e.acceleration?.x!=null?e.acceleration:null;if(!a)return;if(Math.hypot(a.x,a.y,a.z)>14&&Date.now()-jolt>1100&&seen){jolt=Date.now();shake()}};
+if(self===top&&matchMedia('(pointer:coarse)').matches&&'DeviceMotionEvent'in window){if(DeviceMotionEvent.requestPermission)$('globe').addEventListener('click',()=>{if(ask)return;ask=true;DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('devicemotion',feel)}).catch(()=>{})});else addEventListener('devicemotion',feel)}
 
 // під час оновлення сторінки не губити набране
 const hot=window.claude?.hot,F=['name','to','from','msg'];
