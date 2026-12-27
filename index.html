@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>З Новим роком 2027</title>
 <meta name="claude:search" content="Інтерактивна новорічна листівка на 2027 рік українською. Темно-червона сторінка з величезним заголовком і скляною сніговою кулею: натискаєш, і здіймається сніг. Гість вводить імʼя, читає побажання, відкриває подарунок із передбаченням, обирає один із пʼяти фільмів, пише листа в конверті й надсилає його посиланням. New Year greeting card, snow globe.">
+<meta name="description" content="Струсни снігову кулю, відкрий подарунок із передбаченням, обери фільм на вечір і напиши комусь листа.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://snezhok-2027.github.io/"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Сніжок 2027">
+<meta property="og:title" content="З Новим 2027 роком!"><meta property="og:description" content="Струсни снігову кулю, відкрий подарунок із передбаченням, обери фільм на вечір і напиши комусь листа.">
+<meta property="og:image" content="https://snezhok-2027.github.io/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Снігова куля з ялинкою й хатинкою та напис З Новим роком">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://snezhok-2027.github.io/preview.jpg">
+<link rel="icon" type="image/png" href="https://snezhok-2027.github.io/icon.png"><link rel="apple-touch-icon" href="https://snezhok-2027.github.io/icon.png">
 <meta name="theme-color" content="#24040c">
 <style>
 /* Глибокий червоний, кремові літери, скляна куля. Одна палітра для обох тем */
@@ -224,11 +230,15 @@ small{display:block;font-size:14px;margin-top:14px;color:#7b4148}
 <dialog id="dGift"><button type="button" class="x" data-x aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2>Твоє передбачення на 2027</h2><p id="luck" aria-live="polite"></p><div class="row"><button id="again">Ще одне</button><button class="alt" data-x>Закрити</button></div></dialog>
 
 <style>
+#music{position:fixed;z-index:19;top:16px;right:22px;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:#3a0710;color:var(--cream);border:1.5px solid #ffc87480}#music:hover{background:#5a0615}
+#music .bars{display:none}#music.play{background:var(--gold);color:var(--ink)}#music.play .note{display:none}#music.play .bars{display:block}
+#music .bars path{transform-origin:50% 20px;animation:eq .7s infinite alternate}#music .bars path:nth-child(2){animation-delay:.25s}#music .bars path:nth-child(3){animation-delay:.45s}@keyframes eq{from{transform:scaleY(.35)}}
 #bar,.x,#dots{display:none}
 #rename{all:unset;cursor:pointer;font-size:14px;color:#f3bfae;text-decoration:underline;text-underline-offset:3px;padding:11px 0}#rename:hover{color:var(--gold)}#rename:focus-visible{outline:2px solid var(--gold)}
 @media(max-width:820px){
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
 nav{display:none!important}
+#music{position:absolute;top:calc(min(46vw,25svh) - 11vw + min(86vw,48svh,430px)*1.15 - 52px);right:10px;width:50px;height:50px}
 #bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:20;inset:auto 0 0;background:#24040c;border-top:1px solid #7a1a28;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 #bar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 13px/1 Ons,system-ui,sans-serif;color:#f3cdbd;border-radius:14px;touch-action:manipulation}
 #bar button:active{background:#5a0615}#bar button.now{color:var(--gold)}#bar button:focus-visible{outline:2px solid var(--gold)}
@@ -260,6 +270,7 @@ input,textarea{font-size:17px;min-height:52px}
 @media(max-width:360px){#colors button{width:42px;height:42px}#bar button{font-size:12px}}
 @media(max-height:520px) and (min-width:821px){main{height:auto;min-height:720px;--g:390px}h1{height:200px;top:62px}.side{bottom:24px}}
 </style>
+<button id="music" aria-pressed="false" aria-label="Увімкнути музику"><svg class="note" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M10 18V6l10-2v12"/></svg><svg class="bars" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M6 20V9"/><path d="M12 20V4"/><path d="M18 20V8"/></svg></button>
 <div id="bar" role="navigation" aria-label="Меню"><button data-go="m" class="now"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7.500"/><path d="M6 21h12l-2-4H8zM12 6l3 5H9z"/></svg>Куля</button><button data-go="films"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9h18v11H3zM3 9l1-5 16-1 1 6M9 4l2 5M15 3.500L17 9"/></svg>Фільми</button><button data-do="write"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Лист</button><button data-do="gift"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8Q6 8 6 5T12 8Q18 8 18 5T12 8z"/></svg>Подарунок</button><button data-go="all"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.700 6 6.300.700-4.700 4.300 1.300 6.500L12 17.200 6.400 20.500l1.300-6.500L3 9.700 9.300 9z"/></svg>Бажання</button></div>
 <script>
 {
@@ -300,7 +311,7 @@ const eye=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen
 const c=$('fx'),x=c.getContext('2d');let W,H,fl=[],sp=[];
 const size=()=>{const r=Math.min(devicePixelRatio||1,small?1.6:2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
  fl=Array.from({length:Math.min(60,Math.round(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.8,v:.3+Math.random()*.7,a:Math.random()*6}))};
-const boom=(X=W*(.1+Math.random()*.8),Z=H*(.1+Math.random()*.25))=>{if(calm)return;const k=pick(col);
+const boom=(X=W*(.1+Math.random()*.8),Z=H*(.1+Math.random()*.25))=>{pop();if(calm)return;const k=pick(col);
  for(let i=0;i<54;i++){const a=i/54*6.283,v=1.5+Math.random()*3;sp.push({x:X,y:Z,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:1,k})}};
 const party=n=>{for(let i=0;i<n;i++)setTimeout(boom,i*300)};
 const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='#ffdccb';x.globalAlpha=.5;
@@ -322,7 +333,7 @@ const inside=()=>{const k=gc.clientWidth*Math.min(devicePixelRatio||1,small?1.6:
   q.globalAlpha=.35+f.r/5;q.beginPath();q.arc(f.x,f.y,f.r,0,7);q.fill()}
  if(!calm)next(inside)};
 inside();
-const shake=()=>{navigator.vibrate?.(25);wind=1;for(const f of sn){f.dx+=(Math.random()-.5)*9;f.dy-=Math.random()*8}const g=$('globe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')};
+const shake=()=>{jingle();navigator.vibrate?.(25);wind=1;for(const f of sn){f.dx+=(Math.random()-.5)*9;f.dy-=Math.random()*8}const g=$('globe');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')};
 
 // фільми: кожна обкладинка намальована кодом
 {
@@ -492,6 +503,32 @@ $('again').onclick=()=>{$('luck').textContent=omen();$('luck').animate?.([{opaci
 const gift=()=>{$('m').classList.add('gift');$('luck').textContent=omen();setTimeout(()=>$('dGift').showModal(),calm?0:600)};
 act($('gift'),gift);act($('globe'),shake);$('nGift').onclick=gift;$('nWrite').onclick=()=>write();
 $('m').onclick=e=>{if(e.target===$('m')||e.target.closest('h1'))boom(e.offsetX,e.offsetY)};
+
+// музика: власна мелодія музичної скриньки, 3/4
+const BEAT=.56,N=n=>440*2**((n-69)/12);
+// [нота MIDI, тривалість у чвертях], 0 = пауза
+const TUNE=[[74,1.5],[71,.5],[79,1],[78,1.5],[76,.5],[74,1],[76,1],[79,1],[83,1],[81,2],[0,1],
+[74,1.5],[76,.5],[79,1],[81,1.5],[79,.5],[76,1],[78,1],[76,1],[74,1],[69,2],[0,1],
+[79,1],[83,1],[86,1],[85,1.5],[83,.5],[78,1],[84,1],[83,1],[79,1],[74,2],[71,1],
+[76,1.5],[79,.5],[84,1],[83,1],[81,1],[78,1],[79,3],[0,3]];
+const CH=[[55,59,62],[54,57,62],[52,55,59],[48,52,55],[47,50,55],[45,48,52],[50,54,57],[50,54,60],[52,55,59],[47,50,54],[48,52,55],[43,47,50],[48,52,57],[50,54,57],[43,47,50],[43,50,55]];
+const LEN=48*BEAT;
+const bell=(a,out,t,f,v,d=2.6)=>{for(const[m,g,k]of[[1,1,1],[2.01,.32,.6],[3.02,.13,.35],[5.4,.06,.18]]){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d*k);o.connect(e).connect(out);o.start(t);o.stop(t+d*k+.02)}};
+const soft=(a,out,t,f,v,d)=>{const o=a.createOscillator(),e=a.createGain();o.type='triangle';o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.35);e.gain.setValueAtTime(v,t+d*.6);e.gain.linearRampToValueAtTime(0,t+d+.35);o.connect(e).connect(out);o.start(t);o.stop(t+d+.4)};
+const hall=a=>{const r=a.createConvolver(),n=Math.round(a.sampleRate*2.2),b=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.2}r.buffer=b;return r};
+const rig=a=>{const inp=a.createGain(),wet=a.createGain(),out=a.createGain(),lim=a.createDynamicsCompressor();lim.threshold.value=-14;inp.connect(out);inp.connect(hall(a)).connect(wet).connect(out);wet.gain.value=.3;out.connect(lim).connect(a.destination);return{inp,out}};
+const verse=(a,out,t0,k)=>{let t=t0;for(const[n,d]of TUNE){if(n){bell(a,out,t,N(n+(k%2?12:0)),k%2?.075:.12);if(k%2)bell(a,out,t+BEAT/2,N(n),.035,1.4)}t+=d*BEAT}
+ CH.forEach((c,i)=>{const b=t0+i*3*BEAT;for(const n of c)soft(a,out,b,N(n),.016,3*BEAT);[c[0]+12,c[1]+12,c[2]+12,c[1]+12,c[2]+12,c[1]+12].forEach((n,j)=>bell(a,out,b+j*BEAT/2,N(n),j?.026:.045,1.3))})};
+let A=null,R=null,on=false,due=0,lap=0,clock=0;
+const plan=()=>{if(!on)return;while(due<A.currentTime+3){verse(A,R.inp,due,lap++);due+=LEN}};
+const mark=()=>{const b=$('music');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Вимкнути музику':'Увімкнути музику');b.classList.toggle('play',on)};
+const play=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;A?.close();A=new C();R=rig(A);R.out.gain.value=1.7;A.resume();on=true;due=A.currentTime+.12;lap=0;plan();clearInterval(clock);clock=setInterval(plan,900);mark()};
+const hush=()=>{on=false;clearInterval(clock);const a=A,r=R;A=null;if(a){r.out.gain.setTargetAtTime(0,a.currentTime,.12);setTimeout(()=>a.close(),700)}mark()};
+$('music').onclick=()=>{on?hush():play();try{localStorage.setItem('ny-music',on?'1':'')}catch{}};
+document.addEventListener('visibilitychange',()=>{if(on&&A)document.hidden?A.suspend():A.resume()});
+try{if(localStorage.getItem('ny-music'))addEventListener('pointerup',e=>{if(!on&&!e.target.closest?.('#music'))play()},{once:true})}catch{}
+const jingle=()=>{if(!on||!A)return;const t=A.currentTime;[86,91,95,98,103,98,95].forEach((n,i)=>bell(A,R.inp,t+i*.07,N(n),.045,1.2))};
+let pops=0;const pop=()=>{if(!on||!A||Date.now()-pops<120)return;pops=Date.now();const t=A.currentTime,n=Math.round(A.sampleRate*.5),b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(180,t+.4);g.gain.value=.2;s.connect(f).connect(g).connect(R.inp);s.start(t)};
 
 // меню, телефон
 const jump=id=>$(id).scrollIntoView({behavior:calm?'auto':'smooth'});
