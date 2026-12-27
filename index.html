@@ -72,6 +72,7 @@ h1 .two{display:none}
 #env .seal{inset:auto;left:50%;top:60%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0394f,#a30c22);box-shadow:inset 0 0 0 4px #8b081b66;transition:opacity .2s;display:grid;place-items:center}
 #env.open .flap{transform:rotateX(180deg)}#env.open .seal{opacity:0}#env.open .sheet{transform:translateY(-46%)}
 #env .stamp{inset:auto 5% 7% auto;width:23%;aspect-ratio:1;transform:rotate(9deg)}.stamp svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px #0004)}
+#credit{margin:44px 0 0;font-size:14px;color:#d9a08f}
 #luck{font-size:22px;line-height:1.4;min-height:4.2em}
 #hint{margin:0;font-weight:600}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -209,7 +210,7 @@ small{display:block;font-size:14px;margin-top:14px;color:#7b4148}
 <li><b>Пригод</b>Нових місць, ігор і історій, які хочеться розповідати.</li>
 <li><b>Удачі</b>Щоб потрібні двері відчинялися саме вчасно.</li>
 <li><b>Здійснення мрій</b>Загадай найбільшу під бій годинника, і нехай вона збудеться!</li>
-</ul></section>
+</ul><p id="credit">Музика: Mickeyscat, «Christmas Magic Bells»</p></section>
 
 <dialog id="dName"><form id="fName"><h2>Привіт! Як тебе звати?</h2><label>Імʼя<input id="name" maxlength="24" autocomplete="given-name" required></label><button>Увійти у свято</button></form></dialog>
 
@@ -504,19 +505,18 @@ const gift=()=>{$('m').classList.add('gift');$('luck').textContent=omen();setTim
 act($('gift'),gift);act($('globe'),shake);$('nGift').onclick=gift;$('nWrite').onclick=()=>write();
 $('m').onclick=e=>{if(e.target===$('m')||e.target.closest('h1'))boom(e.offsetX,e.offsetY)};
 
-// музика: власна мелодія, записана у файл, щоб грала плавно
-const N=n=>440*2**((n-69)/12),LOOP=[.05,.05+96*.56];
+// музика: «Christmas Magic Bells», Mickeyscat
+const N=n=>440*2**((n-69)/12);
 const bell=(a,out,t,f,v,d=2.6)=>{for(const[m,g,k]of[[1,1,1],[2.01,.32,.6],[3.02,.13,.35],[5.4,.06,.18]]){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d*k);o.connect(e).connect(out);o.start(t);o.stop(t+d*k+.02)}};
-let A=null,R=null,on=false,tape=null,spare=null;
+let A=null,R=null,on=false,fade=0;
+const song=new Audio();song.loop=true;song.preload='none';song.src='song.mp3';
 const mark=()=>{const b=$('music');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Вимкнути музику':'Увімкнути музику');b.classList.toggle('play',on)};
-const play=async()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;on=true;mark();
- if(!A){A=new C({latencyHint:'playback'});R=A.createGain();R.connect(A.destination)}const a=A;a.resume();R.gain.cancelScheduledValues(a.currentTime);R.gain.setValueAtTime(R.gain.value,a.currentTime);
- try{if(!tape){const r=await fetch('music.mp3');if(!r.ok)throw 0;const d=await r.arrayBuffer();tape=await new Promise((y,n)=>a.decodeAudioData(d,y,n))}
-  if(on&&!spare){spare=a.createBufferSource();spare.buffer=tape;spare.loop=true;spare.loopStart=LOOP[0];spare.loopEnd=Math.min(LOOP[1],tape.duration);spare.connect(R);R.gain.value=0;spare.start(0,LOOP[0])}
-  if(on)R.gain.linearRampToValueAtTime(1,a.currentTime+.6)}catch{on=false;mark()}};
-const hush=()=>{on=false;mark();if(A){const a=A;R.gain.cancelScheduledValues(a.currentTime);R.gain.setValueAtTime(R.gain.value,a.currentTime);R.gain.linearRampToValueAtTime(0,a.currentTime+.3);setTimeout(()=>{if(!on)a.suspend()},400)}};
+const slide=(to,end)=>{clearInterval(fade);const from=song.volume,t=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t)/500);song.volume=from+(to-from)*k;if(k===1){clearInterval(fade);end?.()}},30)};
+const play=()=>{on=true;mark();const C=window.AudioContext||window.webkitAudioContext;if(C&&!A){A=new C({latencyHint:'playback'});R=A.createGain();R.connect(A.destination)}A?.resume();
+ if(song.paused)song.volume=0;song.play().then(()=>{if(on)slide(.85)}).catch(()=>{on=false;mark()})};
+const hush=()=>{on=false;mark();slide(0,()=>{if(!on){song.pause();A?.suspend()}})};
 $('music').onclick=()=>{on?hush():play();try{localStorage.setItem('ny-music',on?'1':'')}catch{}};
-document.addEventListener('visibilitychange',()=>{if(on&&A)document.hidden?A.suspend():A.resume()});
+document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){song.pause();A?.suspend()}else{A?.resume();song.play().catch(()=>{on=false;mark()})}});
 try{if(localStorage.getItem('ny-music'))addEventListener('pointerup',e=>{if(!on&&!e.target.closest?.('#music'))play()},{once:true})}catch{}
 const jingle=()=>{if(!on||!A)return;const t=A.currentTime;[86,91,95,98,103,98,95].forEach((n,i)=>bell(A,R,t+i*.07,N(n),.07,1.2))};
 let pops=0;const pop=()=>{if(!on||!A||Date.now()-pops<120)return;pops=Date.now();const t=A.currentTime,n=Math.round(A.sampleRate*.5),b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(180,t+.4);g.gain.value=.2;s.connect(f).connect(g).connect(R);s.start(t)};
