@@ -43,7 +43,11 @@ h1 .two{display:none}
 @keyframes tw{to{opacity:.35}}
 #star{fill:#d98a78}.on #star{fill:#ffe9a8}
 #warm{opacity:0;transition:opacity .8s}.on #warm{opacity:.75}
-#lid{transition:transform .5s;transform-box:fill-box;transform-origin:left bottom}.gift #lid{transform:translate(-4px,-12px) rotate(-24deg)}
+#lid{transition:transform .5s;transform-box:fill-box;transform-origin:left bottom}.gift #lid{transform:translate(-4px,-9px) rotate(-24deg)}
+#hop{animation:hop 2.6s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,56%,100%{transform:none}62%{transform:scale(1.06,.9)}70%{transform:translateY(-16px) rotate(-5deg)}78%{transform:translateY(-8px) rotate(5deg)}86%{transform:scale(1.05,.93)}}
+#halo{animation:ha 1.3s infinite alternate}@keyframes ha{from{opacity:.55}}
+#gift:hover #tip path{fill:#ffdc8f}.gift #tip{opacity:0}.gift #hop{animation:none}
 .side{position:absolute;z-index:3;bottom:7%;width:calc(45vw - var(--g)/2 - 24px);max-width:330px}
 #left{left:5vw}#right{right:5vw;display:grid;justify-items:end;text-align:right}
 #hi{font:400 clamp(26px,2.5vw,38px)/1.1 Orn,Georgia,serif;margin:0 0 10px;overflow-wrap:anywhere}
@@ -115,9 +119,11 @@ h1{position:static;height:min(56vw,270px);margin:14px 5vw 0}h1 .one{display:none
 <ellipse cx="392" cy="500" rx="112" ry="13" fill="#b52a40" opacity=".55"/>
 <g id="lamp" role="button" tabindex="0" aria-label="Засвітити ялинку"><path d="M380 470h24v32h-24z" fill="#4e0716"/><g id="big"></g><g id="bulbs"></g><path id="star" d="M392 108l7 17 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1z"/></g>
 <path d="M20 520Q140 478 270 502T590 486V600H20Z" fill="url(#sn)"/>
-<!-- подарунок -->
-<g id="gift" role="button" tabindex="0" aria-label="Відкрити подарунок із передбаченням"><rect x="280" y="455" width="56" height="60" fill="#fff" opacity="0"/><path d="M286 478h44v34h-44z" fill="#fff0d6"/><path d="M314 478h16v34h-16z" fill="#e9bf9c"/><path d="M303 478h9v34h-9z" fill="#c8102a"/><g id="lid"><path d="M282 466h52v13h-52z" fill="#fffaf0"/><path d="M303 466h9v13h-9z" fill="#c8102a"/><path d="M307 466q-24-20-21-4zM307 466q24-20 21-4z" fill="#e52a40"/></g></g>
 <path d="M20 548Q180 508 330 532T590 520V600H20Z" fill="#fff0e0" opacity=".9"/>
+<!-- подарунок -->
+<g id="gift" role="button" tabindex="0" aria-label="Відкрити подарунок із передбаченням"><circle id="halo" cx="308" cy="488" r="112" fill="url(#gl)"/>
+<g id="hop"><g transform="translate(-277.2 -424.8) scale(1.9)"><path d="M286 478h44v34h-44z" fill="#ffc25e"/><path d="M314 478h16v34h-16z" fill="#e08f35"/><path d="M302 478h11v34h-11z" fill="#c8102a"/><g id="lid"><path d="M282 466h52v13h-52z" fill="#ffdc8f"/><path d="M314 466h20v13h-20z" fill="#f0ab4c"/><path d="M302 466h11v13h-11z" fill="#e52a40"/><path d="M307 466q-26-22-22-5zM307 466q26-22 22-5z" fill="#ff4257" stroke="#a50b20" stroke-width="1"/><circle cx="307.500" cy="464" r="4" fill="#c8102a"/></g></g></g>
+<g id="tip"><path d="M222 372h172a20 20 0 0 1 0 40H320l-12 13-12-13H222a20 20 0 0 1 0-40z" fill="#fff6e6"/><text x="308" y="400" text-anchor="middle" font-family="Ons,Onest,sans-serif" font-weight="700" font-size="23" fill="#a50b20">Відкрий мене!</text></g></g>
 </g></svg>
 <canvas id="in" aria-hidden="true"></canvas>
 <svg id="shine" viewBox="0 0 600 690" aria-hidden="true"><defs><radialGradient id="rim"><stop offset=".8" stop-color="#ff8f84" stop-opacity="0"/><stop offset=".95" stop-color="#ff9e92" stop-opacity=".42"/><stop offset="1" stop-color="#ffe3d3" stop-opacity=".85"/></radialGradient><linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs>
