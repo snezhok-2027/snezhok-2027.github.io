@@ -515,9 +515,15 @@ const slide=(to,end)=>{clearInterval(fade);const from=song.volume,t=Date.now();f
 const play=()=>{on=true;mark();const C=window.AudioContext||window.webkitAudioContext;if(C&&!A){A=new C({latencyHint:'playback'});R=A.createGain();R.connect(A.destination)}A?.resume();
  if(song.paused)song.volume=0;song.play().then(()=>{if(on)slide(.85)}).catch(()=>{on=false;mark()})};
 const hush=()=>{on=false;mark();slide(0,()=>{if(!on){song.pause();A?.suspend()}})};
-$('music').onclick=()=>{on?hush():play();try{localStorage.setItem('ny-music',on?'1':'')}catch{}};
+$('music').onclick=()=>{on?hush():play();try{localStorage.setItem('ny-music',on?'1':'0')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){song.pause();A?.suspend()}else{A?.resume();song.play().catch(()=>{on=false;mark()})}});
-try{if(localStorage.getItem('ny-music'))addEventListener('pointerup',e=>{if(!on&&!e.target.closest?.('#music'))play()},{once:true})}catch{}
+// музика вмикається сама; якщо браузер забороняє, то від першого натискання
+let mute=false;try{mute=localStorage.getItem('ny-music')==='0'}catch{}
+const taps=['pointerup','touchend','click','keydown'];
+const greetSong=e=>{if(e.target.closest?.('#music')){unhook();return}if(e.type==='keydown'&&['Tab','Shift','Control','Alt','Meta','Escape'].includes(e.key))return;unhook();A?.resume();if(!on)play()};
+const unhook=()=>{for(const t of taps)removeEventListener(t,greetSong,true)};
+if(!mute){song.preload='auto';for(const t of taps)addEventListener(t,greetSong,true);
+ song.volume=0;song.play().then(()=>{on=true;mark();slide(.85)}).catch(()=>{})}
 const jingle=()=>{if(!on||!A)return;const t=A.currentTime;[86,91,95,98,103,98,95].forEach((n,i)=>bell(A,R,t+i*.07,N(n),.07,1.2))};
 let pops=0;const pop=()=>{if(!on||!A||Date.now()-pops<120)return;pops=Date.now();const t=A.currentTime,n=Math.round(A.sampleRate*.5),b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(180,t+.4);g.gain.value=.2;s.connect(f).connect(g).connect(R);s.start(t)};
 
